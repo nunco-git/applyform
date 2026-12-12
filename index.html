@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://*.googleapis.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://www.google.com https://*.googleapis.com https://www.gstatic.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://*.web.app https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://*.googleapis.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://www.google.com https://*.googleapis.com https://www.gstatic.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasedatabase.app; frame-src https://*.firebaseapp.com https://*.web.app https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>계약과 신청서류 도구모음</title>
 <style>
@@ -281,6 +281,27 @@
   #scPrev { width:84px; height:84px; border:1px solid #d9dfec; border-radius:8px; background:#fff; flex:none; }
   .scrow input[type=range] { width:120px; }
   .scbtns { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+
+  /* 📱 QR 휴대폰 서명 · 📂 저장된 서명 */
+  .phbox { width:min(430px,100%); align-items:center; text-align:center; }
+  .phqr { background:#fff; padding:6px; border:1px solid #d9dfec; border-radius:10px; line-height:0; }
+  .phqr svg { width:min(64vw,280px); height:auto; display:block; }
+  .phst { font-size:14px; color:#1a5fb4; font-weight:600; min-height:1.4em; }
+  .phst.err { color:#c0392b; }
+  .scbox p.phnote { font-size:12.5px; color:#667; }
+  .libbox { width:min(740px,100%); }
+  .libgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:10px; overflow:auto; max-height:min(52vh,420px); padding:3px; }
+  .lcard { border:1px solid #d9dfec; border-radius:10px; background:#fff; padding:6px; display:flex; flex-direction:column; gap:4px; transition:border-color .15s, transform .15s, box-shadow .15s; animation:lfade .25s ease-out both; }
+  .lcard:hover { border-color:#7d93d6; transform:translateY(-2px); box-shadow:0 6px 14px rgba(40,60,120,.14); }
+  .lth { height:84px; border:0; border-radius:7px; cursor:pointer; padding:4px; display:flex; align-items:center; justify-content:center; background:repeating-conic-gradient(#eef1f6 0 25%,#fff 0 50%) 0 0/14px 14px; }
+  .lth img { max-width:100%; max-height:100%; object-fit:contain; }
+  .lnm { font-size:13px; font-weight:700; color:#223; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lrow { display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:11.5px; color:#778; }
+  .lrow button { font:inherit; border:0; background:none; cursor:pointer; color:#2f5bd3; padding:2px 4px; }
+  .lrow button.del { color:#b02a2a; }
+  .lempty { grid-column:1/-1; text-align:center; color:#778; padding:24px 8px; font-size:14px; }
+  @keyframes lfade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+  @media (pointer:coarse) { #qrBtn { display:none; } }
   body.signing { overflow:hidden; }
   #signOv .stage { flex:1; display:flex; flex-direction:column; background:#fff; overflow:hidden; width:100%; }
   .shead { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid #e3e6ee; }
@@ -886,7 +907,7 @@ a.small{font-size:14px !important}
    <div class="hright">
     <div class="hsum">
      <div class="hsum-t"><span>📋</span>계약과 신청서류 도구모음이란?</div>
-     <div class="hsafe"><span>🔒</span><strong>서명은 어디에도 저장되지 않고, 주민등록번호 등 민감정보는 서버·서식 번호에 올라가지 않습니다</strong></div>
+     <div class="hsafe"><span>🔒</span><strong>서명은 서버에 저장되지 않고(휴대폰 서명도 전송 즉시 삭제), ‘서명 저장’을 누른 것만 이 기기에 보관됩니다. 주민등록번호 등 민감정보는 서버·서식 번호에 올라가지 않습니다</strong></div>
      <div class="hhi"><span>⚡</span><div><strong>한 번 입력, 바로 제출</strong><em>법정·표준 서식 PDF 위에 그대로 입력·서명하고 인쇄하거나 PDF로 저장</em></div></div>
      <ul class="hfeat">
       <li><i>✓</i><span><strong>원본 서식 그대로</strong> — <span class="d">고용노동부 표준근로계약서, 범죄경력 조회 서류 등 원래 양식 모양 그대로 작성</span></span></li>
@@ -1245,6 +1266,28 @@ a.small{font-size:14px !important}
       <div class="scbtns"><button class="b" onclick="cropClose()">취소</button><button class="b" onclick="cropAll()">사진 전체</button><button class="b" onclick="cropAuto()">🔍 자동으로 찾기</button><button class="b primary" onclick="cropApply()">✔ 이 부분 사용</button></div>
     </div>
   </div>
+  <div class="scrop" id="phoneQr" hidden>
+    <div class="scbox phbox">
+      <h5>📱 QR코드 촬영해서 휴대폰에서 서명하기</h5>
+      <p>휴대폰 카메라로 아래 QR코드를 찍으세요. 휴대폰 화면에 이 서명 칸과 같은 모양의 점선 칸이 나옵니다. 손가락·펜으로 쓰고 <b>PC로 보내기</b>를 누르면 이 화면의 서명판에 들어옵니다.</p>
+      <div id="phQr" class="phqr"></div>
+      <div id="phSt" class="phst">서버에 연결하는 중…</div>
+      <p class="phnote">🔒 서명은 전송이 끝나면 서버에서 바로 지워지며, 이 QR코드는 이번 한 번만 씁니다.</p>
+      <div class="scbtns"><button class="b" onclick="phoneClose()">닫기</button></div>
+    </div>
+  </div>
+  <div class="scrop" id="sigLib" hidden>
+    <div class="scbox libbox">
+      <h5>📂 저장된 서명 <span id="libN" style="font-weight:400;color:#667;font-size:13px"></span></h5>
+      <p>그림을 누르면 서명판에 불러옵니다. 서명은 <b>이 기기(브라우저)에만</b> 저장되고 서버에는 올라가지 않습니다. <b>공용 컴퓨터에서는 저장하지 마세요.</b></p>
+      <div id="libGrid" class="libgrid"></div>
+      <div class="scbtns">
+        <input type="file" id="libFile" accept="image/*" multiple hidden onchange="libImport(this)">
+        <button class="b" onclick="document.getElementById('libFile').click()" title="PNG·JPG 그림 파일을 목록에 추가합니다(흰 배경은 지워짐)">🖼 그림 파일 가져오기</button>
+        <button class="b" onclick="libClose()">닫기</button>
+      </div>
+    </div>
+  </div>
   <div class="stage">
     <div class="shead">
       <div><b id="sigTitle">서명</b><span id="sigWho"></span></div>
@@ -1268,6 +1311,10 @@ a.small{font-size:14px !important}
         <button class="b" onclick="clearPad()">다시 쓰기</button>
         <button class="b" onclick="document.getElementById('stampPick').click()">🔴 도장 이미지</button>
         <input type="file" id="stampPick" accept="image/*" hidden onchange="loadStamp(this)">
+        <button class="b" id="qrBtn" onclick="phoneOpen()" title="휴대폰으로 QR코드를 찍어 휴대폰 화면에서 손가락·펜으로 서명합니다" style="background:#1971c2;border-color:#1971c2;color:#fff;font-weight:700">📱 QR코드로 휴대폰 서명</button>
+        <button class="b" onclick="sigSaveNow()" title="지금 쓴 서명을 그림(PNG)으로 이 기기에 저장합니다">💾 이 서명 저장</button>
+        <button class="b" onclick="libOpen()" title="저장해 둔 서명 그림의 목록을 보고 불러옵니다">📂 저장된 서명<span id="libCnt"></span></button>
+        <label class="same2" title="‘서명 넣기’를 누를 때 이 서명도 목록에 저장"><input type="checkbox" id="sigSaveOn"> 넣을 때 같이 저장</label>
         <label id="sigSameWrap" class="same2"><input type="checkbox" id="sigSame" checked> 수급자(또는 보호자) 서명란 2곳에 함께</label>
       </div>
       <div class="sacts">
@@ -1343,7 +1390,7 @@ a.small{font-size:14px !important}
       <li>칸을 클릭해서 바로 입력합니다. <b>초록 칸</b>은 두 양식에 동시에 들어가고, <b>파란 칸</b>은 그 양식에만 들어갑니다.</li>
       <li>수급자와의 관계를 <b>본인</b>으로 고르면 신청인 성명·전화번호·주소가 수급자 칸에 자동으로 들어갑니다.</li>
       <li>수급자 주소를 넣으면 ‘○○군수 귀하’ 같은 단체장 명칭이 자동으로 바뀝니다.</li>
-      <li><b>✍ 서명</b> 칸을 누르면 그 부분이 화면 가득 <b>확대</b>됩니다. 점선 칸 안에 손가락·펜(휴대폰·태블릿)이나 마우스로 서명하고 <b>✔ 서명 넣기</b>를 누르면 원래 크기로 줄어들며 제자리에 들어갑니다. <b>🔴 도장 이미지</b>로 도장 사진을 찍을 수도 있습니다. 사진에서 도장 부분만 네모로 골라 자를 수 있고(자동으로 찾아 줌), 흰 배경은 지워지며 칸에 잘리지 않고 통째로 들어갑니다. 다시 누르면 고쳐 쓰거나 삭제할 수 있고, 서명은 저장 파일에도 함께 저장됩니다.</li>
+      <li><b>✍ 서명</b> 칸을 누르면 그 부분이 화면 가득 <b>확대</b>됩니다. 점선 칸 안에 손가락·펜(휴대폰·태블릿)이나 마우스로 서명하고 <b>✔ 서명 넣기</b>를 누르면 원래 크기로 줄어들며 제자리에 들어갑니다. <b>🔴 도장 이미지</b>로 도장 사진을 찍을 수도 있습니다. <b>📱 QR코드로 휴대폰 서명</b>을 누르면 QR코드가 나오고, 휴대폰 카메라로 찍어 휴대폰 화면에서 손가락·펜으로 서명한 뒤 ‘PC로 보내기’를 누르면 서명판에 들어옵니다(전송 즉시 서버에서 지워짐). 마음에 드는 서명은 <b>💾 이 서명 저장</b>으로 이 기기에 그림(PNG)으로 저장해 두고, <b>📂 저장된 서명</b>에서 목록을 보고 불러오거나 PNG 파일로 받을 수 있습니다. 사진에서 도장 부분만 네모로 골라 자를 수 있고(자동으로 찾아 줌), 흰 배경은 지워지며 칸에 잘리지 않고 통째로 들어갑니다. 다시 누르면 고쳐 쓰거나 삭제할 수 있고, 서명은 저장 파일에도 함께 저장됩니다.</li>
       <li>복지용구 <b>대여기간</b> 칸을 누르면 달력이 뜹니다. ‘아래 줄도 모두 같은 기간으로 입력’을 체크하면 그 아래 줄에 한 번에 들어갑니다.</li>
       <li>날짜 옆 <b>☑오늘</b>을 체크하면 오늘 날짜가 들어갑니다(인쇄에는 안 나옵니다).</li>
       <li>상단 <b>장기요양기관</b> 목록에서 기관을 고르면 희망기관과 이용희망기관이 한 번에 채워집니다. 기관은 <b>⚙ 기관 관리</b>에서 등록합니다.</li>
@@ -1691,7 +1738,8 @@ function bgSource(page) {
 }
 function openSignPad({ title, who, target, showSame, onApply }) {
   if (!target) return;
-  Object.assign(SP, { target, page: target.closest('.page'), box: boxOf(target), strokes: [], stamp: null, onApply, ink: '#111', text: who || sigWhoOf(target) || '' });
+  Object.assign(SP, { target, page: target.closest('.page'), box: boxOf(target), strokes: [], stamp: null, onApply, ink: '#111', text: who || sigWhoOf(target) || '', fromLib: false });
+  try { phoneClose(); libClose(); libCount(); } catch (e) {}
   SP.mode = 'pen'; sigNewLook(); sigUI();
   document.getElementById('sigTitle').textContent = title;
   document.getElementById('sigWho').textContent = (who ? who + ' 님, ' : '') + '점선 칸 안에 크게 서명하세요.';
@@ -1730,6 +1778,7 @@ function closeSig() {
   try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
   ['inset', 'left', 'top', 'width', 'height', 'transform', 'transformOrigin', 'zoom'].forEach(k => document.getElementById('signOv').style[k] = '');
   document.getElementById('signOv').classList.remove('on'); sigHideFloaters(false); document.body.classList.remove('signing');
+  try { phoneClose(); libClose(); } catch (e) {}
   sigKey = null; sigCb = null; SP.target = null;
 }
 /* 화면 크기에 맞춰 확대 비율 계산 */
@@ -2048,7 +2097,7 @@ function drawPad() {
   window.addEventListener('resize', () => { if (SP.target) layoutPad(); });
   document.addEventListener('fullscreenchange', () => { if (SP.target) setTimeout(layoutPad, 60); });
 })();
-function clearPad() { SP.strokes = []; SP.stamp = null; if (SP.mode === 'font') { SP.text = ''; document.getElementById('sText').value = ''; } drawPad(); }
+function clearPad() { SP.strokes = []; SP.stamp = null; SP.fromLib = false; if (SP.mode === 'font') { SP.text = ''; document.getElementById('sText').value = ''; } drawPad(); }
 function undoPad() { SP.strokes.pop(); drawPad(); }
 function setInk() { SP.ink = '#111'; drawPad(); }               // 서명 색은 검정으로 고정
 /* 도장 이미지: 원하는 부분을 골라(자르기) 흰 배경을 지운 뒤, 서명 칸에 잘리지 않게 통째로 찍기 */
@@ -2164,6 +2213,7 @@ function signImage() {
 }
 function applySig() {
   const v = signImage(); if (!v) { alert('점선 칸 안에 먼저 서명하세요.'); return; }
+  if (document.getElementById('sigSaveOn').checked) sigSaveNow(true);       // 넣을 때 같이 저장 (닫히기 전에 그림부터 만들어 둠)
   const target = SP.target, from = padBoxScreen(), to = target.getBoundingClientRect(), cb = SP.onApply, same = document.getElementById('sigSame').checked;
   closeSig();
   /* 원래 자리로 줄어들며 들어가는 효과 */
@@ -2178,7 +2228,205 @@ function applySig() {
   else done();
 }
 function removeSig() { const cb = SP.onApply, same = document.getElementById('sigSame').checked; closeSig(); cb && cb('', same); }
-document.addEventListener('keydown', ev => { if (ev.key !== 'Escape') return; if (CROP.src) { cropClose(); return; } if (SP.target) closeSig(); });
+/* ---------- 📱 QR코드로 휴대폰에서 서명 (스마트PDF편집기와 같은 방식) ----------
+   ① 이 화면이 서버(Firebase Realtime Database)에 sign/<무작위 32자리> 칸을 만들고, 그 주소를 QR코드로 보여 준다.
+   ② 휴대폰으로 QR코드를 찍으면 서명 칸과 같은 비율의 서명판(smartgong.kr/sign)이 열리고, 쓴 획이 그 칸에 적힌다.
+   ③ 이 화면이 1.5초마다 읽다가 획이 오면 서명판에 옮기고, 칸은 바로 지운다. (QR코드는 한 번만 씀)
+   획: [[ [x, y, ms], ... ], ...] — x·y 는 서명 칸 안 위치를 0~1000 으로 나타낸 값 */
+/* 이 앱(applyform-2522d)의 Realtime Database. 만들 때 고른 위치에 따라 주소가 달라서 흔한 세 곳을 차례로 시도하고, 찾은 곳 번호(k)를 QR에 함께 실어 휴대폰 쪽(sign.html)에 알려 준다.
+   (sign.html 의 DBS 와 같은 순서·같은 값이어야 함. 주소를 확실히 알면 맨 앞에 적으면 가장 빠름) */
+const PH = { dbs: ['https://applyform-2522d-default-rtdb.firebaseio.com', 'https://applyform-2522d-default-rtdb.asia-southeast1.firebasedatabase.app', 'https://applyform-2522d-default-rtdb.europe-west1.firebasedatabase.app'], k: 0, sid: '', asp: 2, run: 0 };
+const phPage = () => /^https?:$/.test(location.protocol) ? new URL('sign.html', location.href).href : 'https://nunco-git.github.io/applyform/sign.html';
+const phBase = sid => `${PH.dbs[PH.k]}/sign/${sid}.json`;
+function phNet(sid, method, body, ms) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 10000);
+  return fetch(phBase(sid), { method, body, signal: c.signal, cache: 'no-store' }).finally(() => clearTimeout(t));
+}
+function phSt(msg, err) { const e = document.getElementById('phSt'); e.textContent = msg; e.classList.toggle('err', !!err); }
+function phoneClose() {                                           // 닫기: 안 쓰고 닫은 칸도 서버에서 지움
+  const sid = PH.sid; PH.run++; PH.sid = '';
+  if (sid) phNet(sid, 'DELETE').catch(() => {});
+  document.getElementById('phoneQr').hidden = true;
+}
+function phoneEnd(sid) { PH.run++; PH.sid = ''; phNet(sid, 'DELETE').catch(() => {}); }   // 받은 뒤: 칸 지우고 기다리기 끝
+window.addEventListener('pagehide', () => { if (PH.sid) { try { fetch(phBase(PH.sid), { method: 'DELETE', keepalive: true }); } catch (e) {} } });
+function phoneApply(raw) {                                        // 휴대폰 획 → 서명판 획 (서명 칸 위치(pt)로 옮김)
+  let arr; try { arr = JSON.parse(raw); } catch (e) { return false; }
+  if (!Array.isArray(arr) || !SP.target) return false;
+  const b = SP.box; let ew = b.w, eh = b.w / PH.asp;              // 휴대폰 점선 칸(비율 asp)이 서명 칸 안에 꼭 맞게
+  if (eh > b.h) { eh = b.h; ew = b.h * PH.asp; }
+  const ox = b.x + (b.w - ew) / 2, oy = b.y + (b.h - eh) / 2, n = v => Math.min(1000, Math.max(0, +v || 0));
+  const st = arr.filter(s => Array.isArray(s)).map(s => s.filter(p => Array.isArray(p) && p.length >= 2).map(p => [ox + n(p[0]) / 1000 * ew, oy + n(p[1]) / 1000 * eh])).filter(s => s.length);
+  if (!st.length) return false;
+  SP.strokes = st; SP.stamp = null; SP.fromLib = false; SP.mode = 'pen'; sigUI();
+  return true;
+}
+async function phoneOpen() {
+  if (!SP.target) return;
+  phoneClose();
+  const a = new Uint8Array(16); crypto.getRandomValues(a);
+  const sid = [...a].map(x => x.toString(16).padStart(2, '0')).join('');
+  const asp = Math.max(0.5, Math.min(SP.box.w / Math.max(1, SP.box.h), 12)), run = ++PH.run;
+  Object.assign(PH, { sid, asp: +asp.toFixed(3) });
+  phSt('서버에 연결하는 중…'); document.getElementById('phQr').innerHTML = ''; document.getElementById('phoneQr').hidden = false;
+  let seen = {}, found = false;                                    // 서버 칸 만들기: 데이터베이스 위치를 차례로 시도
+  for (let k = 0; k < PH.dbs.length && !found; k++) {
+    PH.k = k;
+    try {
+      const r = await phNet(sid, 'PUT', JSON.stringify({ a: PH.asp, t: { '.sv': 'timestamp' } }));
+      if (run !== PH.run) { if (r.ok) phNet(sid, 'DELETE').catch(() => {}); return; }
+      if (r.ok) found = true; else seen[r.status] = 1;
+    } catch (e) { if (run !== PH.run) return; seen.net = 1; }
+  }
+  if (!found) {
+    PH.sid = '';
+    phSt(seen[401] || seen[403] ? '서버에 서명 중계 규칙이 아직 없습니다. (Firebase 콘솔 → Realtime Database → 규칙에 sign 규칙을 게시해 주세요)'
+      : seen[404] ? 'Realtime Database를 찾지 못했습니다. (Firebase 콘솔에서 Realtime Database를 만들고, 주소를 이 파일의 PH.dbs 맨 앞에 적어 주세요)'
+      : '서버에 연결하지 못했습니다. 인터넷 연결(또는 기관 방화벽)을 확인해 주세요.', true);
+    return;
+  }
+  const url = `${phPage()}#${sid}~${asp.toFixed(3)}~${PH.k}`;
+  document.getElementById('phQr').innerHTML = QR.svg(url, 280) || '<p style="margin:20px">QR코드를 만들지 못했습니다.</p>';
+  if (run !== PH.run) { phNet(sid, 'DELETE').catch(() => {}); return; }
+  phSt('휴대폰에서 QR코드를 찍고 서명을 기다리는 중…');
+  const t0 = Date.now();
+  const tick = async () => {
+    if (run !== PH.run) return;
+    if (Date.now() - t0 > 600000) { phSt('시간이 지나 끝났습니다. 닫고 다시 시도해 주세요.', true); phoneEnd(sid); return; }
+    let d;
+    try { const r = await phNet(sid, 'GET'); d = r.ok ? await r.json() : undefined; } catch (e) { d = undefined; }
+    if (run !== PH.run) return;
+    if (d === null) { phSt('연결이 끊어졌습니다. 닫고 다시 시도해 주세요.', true); PH.sid = ''; return; }
+    if (d && typeof d.s === 'string' && d.s) {
+      const ok = phoneApply(d.s); phoneEnd(sid);
+      if (ok) { document.getElementById('phoneQr').hidden = true; toast('휴대폰 서명을 받았습니다. 마음에 들면 ✔ 서명 넣기를 누르세요.'); }
+      else phSt('받은 서명을 읽지 못했습니다. 닫고 다시 시도해 주세요.', true);
+      return;
+    }
+    if (d && d.o) phSt('휴대폰이 연결되었습니다. 서명을 기다리는 중…');
+    setTimeout(tick, 1500);
+  };
+  setTimeout(tick, 1500);
+}
+
+/* ---------- 💾 서명 그림 저장 · 📂 저장된 서명 목록 (이 기기의 브라우저에만 저장, 서버로는 올리지 않음) ---------- */
+const SigLib = (() => {
+  let dbp = null; const mem = []; let volatile = false;
+  const open = () => dbp || (dbp = new Promise(res => {
+    try {
+      const rq = indexedDB.open('kit-signlib', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('s', { keyPath: 'id' });
+      rq.onsuccess = () => res(rq.result); rq.onerror = rq.onblocked = () => { volatile = true; res(null); };
+    } catch (e) { volatile = true; res(null); }
+  }));
+  const run = async (mode, fn) => {
+    const db = await open(); if (!db) return { ok: false };
+    return new Promise(res => { try { const t = db.transaction('s', mode), r = fn(t.objectStore('s')); t.oncomplete = () => res({ ok: true, v: r && r.result }); t.onerror = t.onabort = () => res({ ok: false }); } catch (e) { res({ ok: false }); } });
+  };
+  return {
+    get volatile() { return volatile; },
+    async all() { const r = await run('readonly', s => s.getAll()); const L = r.ok ? (r.v || []) : mem; return L.slice().sort((a, b) => b.at - a.at); },
+    async put(it) { const r = await run('readwrite', s => s.put(it)); if (!r.ok) { const i = mem.findIndex(m => m.id === it.id); if (i >= 0) mem[i] = it; else mem.push(it); volatile = true; } return true; },
+    async del(id) { const r = await run('readwrite', s => s.delete(id)); const i = mem.findIndex(m => m.id === id); if (i >= 0) mem.splice(i, 1); return r.ok || i >= 0; },
+  };
+})();
+const loadImg = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+function trimCanvas(c) {                                           // 글씨가 있는 부분만 남기고 잘라냄 (배경은 투명)
+  const w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return null;
+  const m = Math.round(Math.max(x1 - x0, y1 - y0) * 0.03) + 2;
+  x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(w - 1, x1 + m); y1 = Math.min(h - 1, y1 + m);
+  const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+  o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+  return { url: o.toDataURL('image/png'), w: o.width, h: o.height };
+}
+function sigTrimmed() {                                            // 지금 서명판의 서명 → 투명 배경 PNG
+  if (!sigHas() && !SP.stamp) return null;
+  const b = SP.box, E = { x: b.x - b.w * SIG_PAD, y: b.y - b.h * SIG_PAD, w: b.w * (1 + 2 * SIG_PAD), h: b.h * (1 + 2 * SIG_PAD) };
+  const sc = Math.min(12, 1400 / E.w), o = document.createElement('canvas');
+  o.width = Math.round(E.w * sc); o.height = Math.round(E.h * sc);
+  paintInk(o.getContext('2d'), (x, y) => [(x - E.x) * sc, (y - E.y) * sc], sc, true);
+  return trimCanvas(o);
+}
+const sgStamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
+async function sigSaveNow(quiet) {
+  if (SP.fromLib && !SP.strokes.length) { if (!quiet) toast('이미 저장된 서명입니다.'); return false; }
+  const im = sigTrimmed();
+  if (!im) { if (!quiet) alert('저장할 서명을 먼저 써 주세요.'); return false; }
+  const who = String(SP.text || '').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 20);
+  const id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  await SigLib.put({ id, name: '서명_' + (who ? who + '_' : '') + sgStamp(), at: Date.now(), url: im.url, w: im.w, h: im.h });
+  libCount();
+  toast(SigLib.volatile ? '서명을 저장했습니다. (이 브라우저는 저장이 막혀 있어 창을 닫으면 사라집니다)' : '서명을 그림으로 저장했습니다. 📂 저장된 서명에서 불러올 수 있어요.');
+  return true;
+}
+async function libCount() { try { const n = (await SigLib.all()).length; document.getElementById('libCnt').textContent = n ? ` (${n})` : ''; } catch (e) {} }
+let LIBC = [];
+async function libOpen() {
+  if (!SP.target) return;
+  document.getElementById('sigLib').hidden = false; await libRender();
+}
+function libClose() { const e = document.getElementById('sigLib'); if (e) e.hidden = true; }
+async function libRender() {
+  LIBC = await SigLib.all();
+  const g = document.getElementById('libGrid'), p = n => String(n).padStart(2, '0');
+  document.getElementById('libN').textContent = LIBC.length ? `${LIBC.length}개` : '';
+  g.innerHTML = LIBC.length ? LIBC.map(it => { const d = new Date(it.at); return `<div class="lcard"><button class="lth" onclick="libUse('${it.id}')" title="이 서명 불러오기"><img alt="" src="${it.url}"></button><div class="lnm" title="${esc(it.name)}">${esc(it.name)}</div><div class="lrow"><span>${String(d.getFullYear()).slice(2)}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}</span><span><button onclick="libRename('${it.id}')" title="이름 바꾸기">✎</button><button onclick="libDl('${it.id}')" title="PNG 파일로 받기">⬇</button><button class="del" onclick="libDel('${it.id}')">삭제</button></span></div></div>`; }).join('')
+    : '<div class="lempty">저장된 서명이 없습니다.<br>서명을 쓴 뒤 <b>💾 이 서명 저장</b>을 누르면 여기에 쌓입니다.</div>';
+  if (SigLib.volatile) g.insertAdjacentHTML('beforeend', '<div class="lempty" style="color:#c0392b">이 브라우저는 저장 공간 사용이 막혀 있어, 창을 닫으면 목록이 사라집니다.</div>');
+  libCount();
+}
+async function libUse(id) {
+  const it = LIBC.find(x => x.id === id); if (!it || !SP.target) return;
+  let im; try { im = await loadImg(it.url); } catch (e) { alert('저장된 그림을 열지 못했습니다.'); return; }
+  const b = SP.box, k = Math.min(b.w / im.width, b.h / im.height) * 0.96, w = im.width * k, h = im.height * k;   // 서명 칸 안에 통째로
+  SP.strokes = []; SP.mode = 'pen'; SP.fromLib = true;
+  SP.stamp = { img: im, x: b.x + b.w / 2 - w / 2, y: b.y + b.h / 2 - h / 2, w, h };
+  libClose(); sigUI(); toast('저장된 서명을 불러왔습니다. ✔ 서명 넣기를 누르세요.');
+}
+async function libDel(id) {
+  if (!confirm('이 서명을 목록에서 지울까요?')) return;
+  await SigLib.del(id); libRender();
+}
+async function libRename(id) {
+  const it = LIBC.find(x => x.id === id); if (!it) return;
+  const nm = prompt('서명 이름', it.name); if (nm == null) return;
+  const v = nm.trim().slice(0, 40); if (!v) return;
+  await SigLib.put(Object.assign({}, it, { name: v })); libRender();
+}
+function libDl(id) {
+  const it = LIBC.find(x => x.id === id); if (!it) return;
+  const a = document.createElement('a'); a.href = it.url; a.download = (it.name.replace(/[^\p{L}\p{N} ._-]/gu, '') || '서명') + '.png';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+async function libImport(input) {                                   // PNG·JPG 그림 파일 → 목록 (흰 배경은 지움)
+  const fs = [...input.files]; input.value = ''; let n = 0;
+  for (const f of fs) {
+    if (!/^image\//.test(f.type || '')) continue;
+    const u = URL.createObjectURL(f);
+    try {
+      const im = await loadImg(u), m = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(im.width * m)); c.height = Math.max(1, Math.round(im.height * m));
+      const cx = c.getContext('2d'); cx.drawImage(im, 0, 0, c.width, c.height);
+      const id = cx.getImageData(0, 0, c.width, c.height), d = id.data; let opaque = true;
+      for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { opaque = false; break; }
+      if (opaque) { for (let i = 0; i < d.length; i += 4) { const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; d[i + 3] = l >= 245 ? 0 : l > 200 ? Math.round(255 * (245 - l) / 45) : 255; } cx.putImageData(id, 0, 0); }
+      const t = trimCanvas(c); if (!t) continue;
+      await SigLib.put({ id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: (f.name.replace(/\.[^.]+$/, '').replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 30) || '가져온 서명'), at: Date.now(), url: t.url, w: t.w, h: t.h }); n++;
+    } catch (e) {} finally { URL.revokeObjectURL(u); }
+  }
+  if (!n) alert('가져올 수 있는 그림이 없습니다. (PNG·JPG 파일)'); else toast(`서명 그림 ${n}개를 가져왔습니다.`);
+  libRender();
+}
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Escape') return;
+  if (CROP.src) { cropClose(); return; }
+  if (!document.getElementById('phoneQr').hidden) { phoneClose(); return; }
+  if (!document.getElementById('sigLib').hidden) { libClose(); return; }
+  if (SP.target) closeSig();
+});
 $$('.sig[data-sig]').forEach(d => d.addEventListener('click', () => openSig(d.dataset.sig)));
 
 /* ---------- 대여기간: 달력에서 선택 ---------- */
