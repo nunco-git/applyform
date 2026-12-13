@@ -2236,7 +2236,7 @@ function removeSig() { const cb = SP.onApply, same = document.getElementById('si
 /* 이 앱(applyform-2522d)의 Realtime Database. 만들 때 고른 위치에 따라 주소가 달라서 흔한 세 곳을 차례로 시도하고, 찾은 곳 번호(k)를 QR에 함께 실어 휴대폰 쪽(sign.html)에 알려 준다.
    (sign.html 의 DBS 와 같은 순서·같은 값이어야 함. 주소를 확실히 알면 맨 앞에 적으면 가장 빠름) */
 const PH = { dbs: ['https://applyform-2522d-default-rtdb.firebaseio.com', 'https://applyform-2522d-default-rtdb.asia-southeast1.firebasedatabase.app', 'https://applyform-2522d-default-rtdb.europe-west1.firebasedatabase.app'], k: 0, sid: '', asp: 2, run: 0 };
-const phPage = () => /^https?:$/.test(location.protocol) ? new URL('sign.html', location.href).href : 'https://nunco-git.github.io/applyform/sign.html';
+const phPage = () => 'https://smartgong.kr/applysign/';                // QR 주소(휴대폰 서명 페이지). 파일은 ezgong 저장소의 applysign/index.html (sign.html 과 같은 내용)
 const phBase = sid => `${PH.dbs[PH.k]}/sign/${sid}.json`;
 function phNet(sid, method, body, ms) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 10000);
