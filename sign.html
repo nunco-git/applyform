@@ -16,10 +16,11 @@
   #wrap { flex:1; min-height:0; position:relative; margin:0 10px; }
   canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; background:#fff; border:1px solid #d9dfec; border-radius:10px; }
   .tip { text-align:center; font-size:12.5px; color:#778; padding:6px 0 0; }
-  .bar { display:flex; gap:8px; padding:10px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; padding:10px; }
+  .bar button:not(.go) { flex:1 1 0; padding:11px 6px; font-size:14px; white-space:nowrap; }
   button { font:inherit; font-size:15px; border:1px solid #c9d2e6; background:#fff; color:#334; border-radius:10px; padding:12px 14px; cursor:pointer; transition:border-color .15s, transform .15s, box-shadow .15s; }
   button:hover { border-color:#7d93d6; transform:translateY(-1px); box-shadow:0 4px 10px rgba(40,60,120,.12); }
-  button.go { flex:1; background:#1971c2; border-color:#1971c2; color:#fff; font-weight:700; font-size:16px; }
+  button.go { flex:1 1 100%; order:9; background:#1971c2; border-color:#1971c2; color:#fff; font-weight:700; font-size:16px; }
   button:disabled { opacity:.5; transform:none; box-shadow:none; }
   #msg { display:none; position:absolute; inset:0; background:#f8fafc; align-items:center; justify-content:center; text-align:center; padding:24px; font-size:17px; line-height:1.6; }
   #msg.on { display:flex; white-space:pre-line; }
@@ -33,19 +34,23 @@
 <div class="bar">
   <button id="undo">↶ 한 획 지우기</button>
   <button id="clr">다시 쓰기</button>
+  <button id="zm" title="점선 칸을 키우거나 실제 크기로">🔍 실제 크기</button>
   <button id="send" class="go">PC로 보내기</button>
 </div>
 <div id="msg"></div>
 <script>
 /* 휴대폰 서명 — 계약과 신청서류 도구모음(PC)이 만든 QR 로 열림.  주소: sign.html#<서버 칸 번호 32자리>~<가로세로 비율>~<데이터베이스 번호>
+   (뒤에 ~가로pt~세로pt 가 붙으면 점선 칸을 서명 칸의 실제 크기대로 그림)
    쓴 획을 서버(Firebase Realtime Database)의 sign/<번호> 칸에 적으면 PC가 받아 가고 칸을 지움.
    획: [[ [x, y, ms], ... ], ...] — x·y 는 점선 칸 안 위치를 0~1000 으로 나타낸 값 (index.html 의 PH.dbs 와 같은 순서) */
 const DBS = ['https://applyform-2522d-default-rtdb.firebaseio.com', 'https://applyform-2522d-default-rtdb.asia-southeast1.firebasedatabase.app', 'https://applyform-2522d-default-rtdb.europe-west1.firebasedatabase.app'];
 const $ = id => document.getElementById(id);
-const m = location.hash.slice(1).match(/^([0-9a-f]{32})~([0-9.]+)(?:~(\d+))?$/);
+const m = location.hash.slice(1).match(/^([0-9a-f]{32})~([0-9.]+)(?:~(\d+))?(?:~([0-9.]+)~([0-9.]+))?$/);
 const msg = (t, err) => { const e = $('msg'); e.textContent = t; e.className = 'on' + (err ? ' err' : ''); };
 if (!m) { msg('이 주소는 PC 화면의 QR코드로만 열 수 있습니다.', true); throw 0; }
 const sid = m[1], asp = Math.max(0.3, Math.min(+m[2] || 2, 15)), db = DBS[+m[3] || 0] || DBS[0], url = `${db}/sign/${sid}.json`;
+const PW = +m[4] || 0, PHT = +m[5] || 0;      // 서명 칸 실제 크기(pt). 없으면 화면에 꽉 차게
+let zoom = 1;
 const net = (method, body) => fetch(url, { method, body, cache: 'no-store' });
 
 const cv = $('cv'), cx = cv.getContext('2d');
@@ -54,6 +59,11 @@ function layout() {
   dpr = window.devicePixelRatio || 1;
   const r = cv.getBoundingClientRect(); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
   let w = r.width - 24, h = w / asp; if (h > r.height - 24) { h = r.height - 24; w = h * asp; }
+  if (PW > 0 && PHT > 0) {                                           // 실제 크기: 휴대폰 화면 폭(약 64mm)으로 1mm당 화면 점 수를 어림해 pt → 화면 점으로
+    const pxPerPt = Math.max(4, Math.min(Math.min(screen.width, screen.height) / 64, 7)) * 0.3528 * zoom;
+    w = PW * pxPerPt; h = PHT * pxPerPt;
+    const f = Math.min(1, (r.width - 12) / w, (r.height - 12) / h); w *= f; h *= f;      // 화면보다 크면 줄임
+  }
   B = { x: (r.width - w) / 2, y: (r.height - h) / 2, w, h }; draw();
 }
 function draw() {
@@ -78,6 +88,8 @@ const end = () => { cur = null; };
 cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
 $('undo').onclick = () => { S.pop(); draw(); };
 $('clr').onclick = () => { S = []; draw(); };
+if (PW > 0 && PHT > 0) $('zm').onclick = () => { zoom = zoom >= 3 ? 1 : zoom === 1 ? 1.5 : zoom === 1.5 ? 2 : 3; $('zm').textContent = zoom === 1 ? '🔍 실제 크기' : `🔍 ${zoom}배`; layout(); };
+else $('zm').hidden = true;
 addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 200));
 
 $('send').onclick = async () => {
