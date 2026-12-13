@@ -1311,7 +1311,7 @@ a.small{font-size:14px !important}
         <button class="b" onclick="clearPad()">다시 쓰기</button>
         <button class="b" onclick="document.getElementById('stampPick').click()">🔴 도장 이미지</button>
         <input type="file" id="stampPick" accept="image/*" hidden onchange="loadStamp(this)">
-        <button class="b" id="qrBtn" onclick="phoneOpen()" title="휴대폰으로 QR코드를 찍어 휴대폰 화면에서 손가락·펜으로 서명합니다" style="background:#1971c2;border-color:#1971c2;color:#fff;font-weight:700">📱 QR코드로 휴대폰 서명</button>
+        <button class="b" id="qrBtn" onclick="phoneOpen()" title="휴대폰으로 QR코드를 찍어 휴대폰 화면에서 손가락·펜으로 서명합니다" style="background:#1971c2;border-color:#1971c2;color:#fff;font-weight:700">📱 QR코드 촬영해서 휴대폰에서 서명</button>
         <button class="b" onclick="sigSaveNow()" title="지금 쓴 서명을 그림(PNG)으로 이 기기에 저장합니다">💾 이 서명 저장</button>
         <button class="b" onclick="libOpen()" title="저장해 둔 서명 그림의 목록을 보고 불러옵니다">📂 저장된 서명<span id="libCnt"></span></button>
         <label class="same2" title="‘서명 넣기’를 누를 때 이 서명도 목록에 저장"><input type="checkbox" id="sigSaveOn"> 넣을 때 같이 저장</label>
@@ -1390,7 +1390,7 @@ a.small{font-size:14px !important}
       <li>칸을 클릭해서 바로 입력합니다. <b>초록 칸</b>은 두 양식에 동시에 들어가고, <b>파란 칸</b>은 그 양식에만 들어갑니다.</li>
       <li>수급자와의 관계를 <b>본인</b>으로 고르면 신청인 성명·전화번호·주소가 수급자 칸에 자동으로 들어갑니다.</li>
       <li>수급자 주소를 넣으면 ‘○○군수 귀하’ 같은 단체장 명칭이 자동으로 바뀝니다.</li>
-      <li><b>✍ 서명</b> 칸을 누르면 그 부분이 화면 가득 <b>확대</b>됩니다. 점선 칸 안에 손가락·펜(휴대폰·태블릿)이나 마우스로 서명하고 <b>✔ 서명 넣기</b>를 누르면 원래 크기로 줄어들며 제자리에 들어갑니다. <b>🔴 도장 이미지</b>로 도장 사진을 찍을 수도 있습니다. <b>📱 QR코드로 휴대폰 서명</b>을 누르면 QR코드가 나오고, 휴대폰 카메라로 찍어 휴대폰 화면에서 손가락·펜으로 서명한 뒤 ‘PC로 보내기’를 누르면 서명판에 들어옵니다(전송 즉시 서버에서 지워짐). 마음에 드는 서명은 <b>💾 이 서명 저장</b>으로 이 기기에 그림(PNG)으로 저장해 두고, <b>📂 저장된 서명</b>에서 목록을 보고 불러오거나 PNG 파일로 받을 수 있습니다. 사진에서 도장 부분만 네모로 골라 자를 수 있고(자동으로 찾아 줌), 흰 배경은 지워지며 칸에 잘리지 않고 통째로 들어갑니다. 다시 누르면 고쳐 쓰거나 삭제할 수 있고, 서명은 저장 파일에도 함께 저장됩니다.</li>
+      <li><b>✍ 서명</b> 칸을 누르면 그 부분이 화면 가득 <b>확대</b>됩니다. 점선 칸 안에 손가락·펜(휴대폰·태블릿)이나 마우스로 서명하고 <b>✔ 서명 넣기</b>를 누르면 원래 크기로 줄어들며 제자리에 들어갑니다. <b>🔴 도장 이미지</b>로 도장 사진을 찍을 수도 있습니다. <b>📱 QR코드 촬영해서 휴대폰에서 서명</b>을 누르면 QR코드가 나오고, 휴대폰 카메라로 찍어 휴대폰 화면에서 손가락·펜으로 서명한 뒤 ‘PC로 보내기’를 누르면 서명판에 들어옵니다(전송 즉시 서버에서 지워짐). 마음에 드는 서명은 <b>💾 이 서명 저장</b>으로 이 기기에 그림(PNG)으로 저장해 두고, <b>📂 저장된 서명</b>에서 목록을 보고 불러오거나 PNG 파일로 받을 수 있습니다. 사진에서 도장 부분만 네모로 골라 자를 수 있고(자동으로 찾아 줌), 흰 배경은 지워지며 칸에 잘리지 않고 통째로 들어갑니다. 다시 누르면 고쳐 쓰거나 삭제할 수 있고, 서명은 저장 파일에도 함께 저장됩니다.</li>
       <li>복지용구 <b>대여기간</b> 칸을 누르면 달력이 뜹니다. ‘아래 줄도 모두 같은 기간으로 입력’을 체크하면 그 아래 줄에 한 번에 들어갑니다.</li>
       <li>날짜 옆 <b>☑오늘</b>을 체크하면 오늘 날짜가 들어갑니다(인쇄에는 안 나옵니다).</li>
       <li>상단 <b>장기요양기관</b> 목록에서 기관을 고르면 희망기관과 이용희망기관이 한 번에 채워집니다. 기관은 <b>⚙ 기관 관리</b>에서 등록합니다.</li>
