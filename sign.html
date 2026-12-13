@@ -55,7 +55,7 @@ const net = (method, body) => fetch(url, { method, body, cache: 'no-store' });
 
 const cv = $('cv'), cx = cv.getContext('2d');
 let B = { x: 0, y: 0, w: 1, h: 1 }, S = [], cur = null, t0 = 0, dpr = 1;
-const VMARGIN = 1.5;                                                // 위·아래 여백 합계 = 서명 칸 높이의 1.5배 (위 0.75배 + 아래 0.75배)
+const VMARGIN = 3;                                                  // 위·아래 여백 합계 = 서명 칸 높이의 3배 (위 1.5배 + 아래 1.5배)
 function boxSize(availW, availH) {                                  // 서명 칸 실제 크기(pt) → 화면 크기
   const pxPerPt = Math.max(4, Math.min(Math.min(screen.width, screen.height) / 64, 7)) * 0.3528 * zoom;   // 화면 폭을 약 64mm로 보고 1mm당 화면 점 수 어림
   let w = PW * pxPerPt, h = PHT * pxPerPt; const f = Math.min(1, availW / w, availH / (h * (1 + VMARGIN))); return { w: w * f, h: h * f };
@@ -63,7 +63,7 @@ function boxSize(availW, availH) {                                  // 서명 �
 function layout() {
   dpr = window.devicePixelRatio || 1;
   const wrap = $('wrap');
-  if (PW > 0 && PHT > 0) {                                          // 서명판 높이 = 칸 높이 + 여백(1.5배). 나머지 화면은 비움
+  if (PW > 0 && PHT > 0) {                                          // 서명판 높이 = 칸 높이 + 위아래 여백. 나머지 화면은 비움
     const room = innerHeight - wrap.getBoundingClientRect().top - 150, s = boxSize(wrap.clientWidth - 12, room);
     wrap.style.flex = 'none'; wrap.style.height = Math.round(s.h * (1 + VMARGIN)) + 'px';
   }
