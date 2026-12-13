@@ -2285,7 +2285,7 @@ async function phoneOpen() {
       : '서버에 연결하지 못했습니다. 인터넷 연결(또는 기관 방화벽)을 확인해 주세요.', true);
     return;
   }
-  const url = `${phPage()}#${sid}~${asp.toFixed(3)}~${PH.k}~${SP.box.w.toFixed(1)}~${SP.box.h.toFixed(1)}`;   // 뒤의 두 값 = 서명 칸의 실제 크기(pt): 휴대폰에서 그 크기대로 그림
+  const url = `${phPage()}#${sid}~${asp.toFixed(3)}~${PH.k}`;
   document.getElementById('phQr').innerHTML = QR.svg(url, 280) || '<p style="margin:20px">QR코드를 만들지 못했습니다.</p>';
   if (run !== PH.run) { phNet(sid, 'DELETE').catch(() => {}); return; }
   phSt('휴대폰에서 QR코드를 찍고 서명을 기다리는 중…');
